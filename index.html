@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniForge AI - All AIs in One (Demo)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; }
+    .hero-bg { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); }
+    .modal { animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- DEMO BANNER -->
+  <div class="bg-yellow-100 border-b border-yellow-300 text-yellow-900 text-center py-2 text-sm">
+    Frontend prototype only — no real AI calls, no real payments, no real auth. UI mockup for design review.
+  </div>
+
+  <!-- LANDING + AUTH -->
+  <div id="landingPage">
+    <nav class="bg-white shadow sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <i class="fas fa-bolt text-4xl text-indigo-600"></i>
+          <span class="text-3xl font-bold tracking-tight">OmniForge AI</span>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero-bg text-white py-32">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <h1 class="text-6xl md:text-7xl font-bold mb-6">Design Anything.<br>With Every AI Combined.</h1>
+        <p class="text-2xl mb-10 max-w-2xl mx-auto">Multi-model design studio prototype — concept UI</p>
+        <div class="flex justify-center gap-6">
+          <button onclick="showLoginModal()" class="px-12 py-5 bg-white text-indigo-700 text-2xl font-semibold rounded-3xl hover:scale-105 transition">Login</button>
+          <button onclick="showSignupModal()" class="px-12 py-5 border-4 border-white text-2xl font-semibold rounded-3xl hover:bg-white/10 transition">Sign Up Free</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
+    <div class="modal bg-white p-10 rounded-3xl w-full max-w-md">
+      <h2 class="text-4xl font-bold text-center mb-8">Welcome Back</h2>
+      <input id="loginEmail" type="email" placeholder="Email address" class="w-full px-6 py-5 border rounded-3xl mb-5 text-lg">
+      <input id="loginPass" type="password" placeholder="Password" class="w-full px-6 py-5 border rounded-3xl mb-8 text-lg">
+      <button onclick="handleLogin()" class="w-full py-5 bg-indigo-600 hover:bg-indigo-700 text-white text-xl font-bold rounded-3xl">Login Now</button>
+      <p class="text-center mt-6 text-sm text-gray-500">Demo admin: admin@omniforge.ai / admin123</p>
+      <button onclick="hideModals()" class="mt-6 w-full text-gray-400">Close</button>
+    </div>
+  </div>
+
+  <!-- SIGNUP MODAL -->
+  <div id="signupModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[100]">
+    <div class="modal bg-white p-10 rounded-3xl w-full max-w-md">
+      <h2 class="text-4xl font-bold text-center mb-8">Create Account</h2>
+      <input id="signupEmail" type="email" placeholder="Your email" class="w-full px-6 py-5 border rounded-3xl mb-5 text-lg">
+      <input id="signupPass" type="password" placeholder="Create Password (min 6 chars)" class="w-full px-6 py-5 border rounded-3xl mb-8 text-lg">
+      <button onclick="handleSignup()" class="w-full py-5 bg-indigo-600 hover:bg-indigo-700 text-white text-xl font-bold rounded-3xl">Sign Up</button>
+      <button onclick="hideModals()" class="mt-6 w-full text-gray-400">Close</button>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="mainApp" class="hidden min-h-screen">
+    <!-- Top Nav -->
+    <nav class="bg-white border-b shadow-sm sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <i class="fas fa-bolt text-3xl text-indigo-600"></i>
+          <span onclick="navigate('home')" class="text-2xl font-bold cursor-pointer">OmniForge AI</span>
+        </div>
+        <div class="flex items-center gap-8 text-lg">
+          <a onclick="navigate('home')" class="cursor-pointer hover:text-indigo-600">Studio</a>
+          <a onclick="navigate('history')" class="cursor-pointer hover:text-indigo-600">History</a>
+          <a onclick="navigate('pricing')" class="cursor-pointer hover:text-indigo-600">Plans</a>
+          <a onclick="navigate('developers')" class="cursor-pointer hover:text-indigo-600">Developers</a>
+          <span id="userDisplay" class="font-medium"></span>
+          <button onclick="logout()" class="px-6 py-2 bg-red-100 text-red-700 rounded-2xl">Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HOME STUDIO -->
+    <div id="homeSection" class="max-w-7xl mx-auto px-6 py-10">
+      <div class="flex justify-between items-end mb-8">
+        <h1 class="text-5xl font-bold">AI Design Studio</h1>
+        <div>Credits: <span id="creditCount" class="font-bold text-3xl text-green-600">∞</span></div>
+      </div>
+
+      <textarea id="mainPrompt" rows="7" class="w-full p-8 text-xl border-2 border-gray-200 rounded-3xl focus:border-indigo-500" placeholder="Describe what you want to design... e.g. Turn this photo of a shoe into a complete modern online store"></textarea>
+
+      <div class="mt-6 flex gap-4">
+        <button onclick="generateWithAll()" class="flex-1 py-7 bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-2xl font-bold rounded-3xl hover:scale-[1.02] transition">Generate (Demo Output)</button>
+      </div>
+
+      <p class="mt-4 text-sm text-gray-500 text-center">This prototype returns simulated responses. Real model calls require a backend with API keys.</p>
+
+      <div id="generationResults" class="mt-12 grid md:grid-cols-2 gap-8"></div>
+    </div>
+
+    <!-- HISTORY SECTION -->
+    <div id="historySection" class="hidden max-w-7xl mx-auto px-6 py-10">
+      <h2 class="text-4xl font-bold mb-8">Your Design History</h2>
+      <div id="historyList" class="space-y-6"></div>
+    </div>
+
+    <!-- PRICING SECTION -->
+    <div id="pricingSection" class="hidden max-w-7xl mx-auto px-6 py-10">
+      <h2 class="text-4xl font-bold text-center mb-12">Choose Your Plan</h2>
+      <p class="text-center text-gray-500 mb-8">Pricing shown for layout review only — no checkout is wired up.</p>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-3xl shadow">
+          <h3 class="text-3xl font-bold">Free</h3>
+          <p class="text-6xl font-bold my-6">₱0</p>
+          <button onclick="selectPlan('Free')" class="w-full py-6 border-2 border-indigo-600 rounded-3xl text-xl">Use Free</button>
+        </div>
+        <div class="bg-indigo-600 text-white p-8 rounded-3xl shadow scale-105">
+          <h3 class="text-3xl font-bold">Pro</h3>
+          <p class="text-6xl font-bold my-6">₱499<span class="text-base">/mo</span></p>
+          <button onclick="selectPlan('Pro')" class="w-full py-6 bg-white text-indigo-700 rounded-3xl text-xl font-bold">Select Plan</button>
+        </div>
+        <div class="bg-white p-8 rounded-3xl shadow">
+          <h3 class="text-3xl font-bold">Business Launch</h3>
+          <p class="text-6xl font-bold my-6">₱4999<span class="text-base">/mo</span></p>
+          <button onclick="selectPlan('Business')" class="w-full py-6 bg-indigo-600 text-white rounded-3xl text-xl">Contact Admin</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEVELOPER SECTION -->
+    <div id="developersSection" class="hidden max-w-7xl mx-auto px-6 py-10">
+      <h2 class="text-4xl font-bold mb-8 text-center">Join Our Developer Team</h2>
+      <div class="max-w-2xl mx-auto bg-white p-10 rounded-3xl shadow">
+        <h3 class="text-2xl font-semibold mb-6">What we look for:</h3>
+        <ul class="list-disc pl-6 space-y-4 text-lg">
+          <li>Strong skills in HTML, CSS, JavaScript, React or Python</li>
+          <li>Passion for AI tools and design platforms</li>
+          <li>Reliable, honest, and respect user privacy</li>
+          <li>Able to deliver clean code on time</li>
+        </ul>
+        <div class="mt-10">
+          <button onclick="applyDeveloper()" class="w-full py-6 bg-indigo-600 text-white text-xl rounded-3xl">Apply (Opens Email Draft)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminSection" class="hidden max-w-7xl mx-auto px-6 py-10 bg-red-50 border-t-4 border-red-600 mt-10">
+      <h2 class="text-4xl font-bold text-red-700 mb-6">Admin Panel (Demo)</h2>
+      <button onclick="manageUsers()" class="px-8 py-4 bg-red-600 text-white rounded-2xl">View Stored Users</button>
+      <button onclick="alert('No real payment processor connected in this prototype.')" class="ml-4 px-8 py-4 bg-green-600 text-white rounded-2xl">View Payments</button>
+    </div>
+  </div>
+
+  <script>
+    let currentUser = null;
+    let isAdmin = false;
+    let credits = 9999;
+    let history = [];
+
+    const ADMIN_EMAIL = "admin@omniforge.ai";
+    const ADMIN_PASS = "admin123";
+
+    function hideModals() {
+      document.getElementById("loginModal").classList.add("hidden");
+      document.getElementById("signupModal").classList.add("hidden");
+    }
+
+    function showLoginModal() {
+      hideModals();
+      document.getElementById("loginModal").classList.remove("hidden");
+    }
+
+    function showSignupModal() {
+      hideModals();
+      document.getElementById("signupModal").classList.remove("hidden");
+    }
+
+    function getUsers() {
+      try {
+        return JSON.parse(localStorage.getItem("omniforge_users") || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem("omniforge_users", JSON.stringify(users));
+    }
+
+    function handleLogin() {
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("loginPass").value;
+
+      if (!email || !pass) {
+        alert("Enter both email and password.");
+        return;
+      }
+
+      if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
+        currentUser = "Admin";
+        isAdmin = true;
+        enterMain();
+        return;
+      }
+
+      const users = getUsers();
+      const match = users.find(u => u.email === email && u.pass === pass);
+      if (match) {
+        currentUser = email;
+        isAdmin = false;
+        enterMain();
+      } else {
+        alert("No matching account. Sign up first, or use the demo admin credentials.");
+      }
+    }
+
+    function handleSignup() {
+      const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("signupPass").value;
+
+      if (!email.includes("@") || !email.includes(".")) {
+        alert("Enter a valid email.");
+        return;
+      }
+      if (pass.length < 6) {
+        alert("Password must be at least 6 characters.");
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some(u => u.email === email)) {
+        alert("Account already exists. Try logging in.");
+        return;
+      }
+      users.push({ email, pass, createdAt: new Date().toISOString() });
+      saveUsers(users);
+
+      currentUser = email;
+      isAdmin = false;
+      enterMain();
+    }
+
+    function enterMain() {
+      hideModals();
+      document.getElementById("landingPage").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+      document.getElementById("userDisplay").textContent = currentUser;
+      document.getElementById("creditCount").textContent = isAdmin ? "∞" : credits;
+      document.getElementById("adminSection").classList.toggle("hidden", !isAdmin);
+      navigate("home");
+    }
+
+    function logout() {
+      currentUser = null;
+      isAdmin = false;
+      document.getElementById("mainApp").classList.add("hidden");
+      document.getElementById("landingPage").classList.remove("hidden");
+      document.getElementById("loginEmail").value = "";
+      document.getElementById("loginPass").value = "";
+      document.getElementById("signupEmail").value = "";
+      document.getElementById("signupPass").value = "";
+    }
+
+    function navigate(section) {
+      const sections = ["home", "history", "pricing", "developers"];
+      sections.forEach(s => {
+        const el = document.getElementById(s + "Section");
+        if (el) el.classList.toggle("hidden", s !== section);
+      });
+      if (section === "history") renderHistory();
+    }
+
+    function generateWithAll() {
+      const prompt = document.getElementById("mainPrompt").value.trim();
+      if (!prompt) {
+        alert("Type a prompt first.");
+        return;
+      }
+      if (!isAdmin) {
+        if (credits <= 0) {
+          alert("Out of credits. Upgrade plan.");
+          return;
+        }
+        credits -= 1;
+        document.getElementById("creditCount").textContent = credits;
+      }
+
+      const models = [
+        { name: "Model A (mock)", color: "from-blue-500 to-blue-700" },
+        { name: "Model B (mock)", color: "from-purple-500 to-purple-700" },
+        { name: "Model C (mock)", color: "from-pink-500 to-pink-700" },
+        { name: "Model D (mock)", color: "from-emerald-500 to-emerald-700" }
+      ];
+
+      const results = document.getElementById("generationResults");
+      results.innerHTML = "";
+
+      models.forEach(m => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-3xl shadow p-6";
+        card.innerHTML = `
+          <div class="bg-gradient-to-r ${m.color} text-white text-lg font-bold px-4 py-2 rounded-2xl inline-block mb-4">
+            ${m.name}
+          </div>
+          <p class="text-gray-700 whitespace-pre-wrap">Simulated response for: "${escapeHtml(prompt)}"\n\n(Wire this card to a real API endpoint to populate with actual output.)</p>
+        `;
+        results.appendChild(card);
+      });
+
+      history.unshift({
+        prompt,
+        at: new Date().toLocaleString(),
+        models: models.map(m => m.name)
+      });
+    }
+
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      if (!history.length) {
+        list.innerHTML = '<p class="text-gray-500 text-lg">No generations yet.</p>';
+        return;
+      }
+      list.innerHTML = history.map(h => `
+        <div class="bg-white p-6 rounded-3xl shadow">
+          <p class="text-sm text-gray-400">${h.at}</p>
+          <p class="text-lg mt-2 font-medium">${escapeHtml(h.prompt)}</p>
+          <p class="text-sm text-gray-500 mt-2">Ran on: ${h.models.join(", ")}</p>
+        </div>
+      `).join("");
+    }
+
+    function selectPlan(plan) {
+      alert(`'${plan}' plan selected (UI only — no payment processor is connected in this prototype).`);
+    }
+
+    function applyDeveloper() {
+      const subject = encodeURIComponent("Developer Application - OmniForge AI");
+      const body = encodeURIComponent("Hi,\n\nI'd like to apply as a developer.\n\nSkills:\nPortfolio/GitHub:\n\nThanks.");
+      window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    function manageUsers() {
+      const users = getUsers();
+      if (!users.length) {
+        alert("No signed-up users in this browser's local storage.");
+        return;
+      }
+      const summary = users.map(u => `- ${u.email} (created ${u.createdAt})`).join("\n");
+      alert("Stored users (localStorage only):\n\n" + summary);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
