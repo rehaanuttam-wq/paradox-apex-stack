@@ -30,6 +30,13 @@ public class Main {
             System.out.println("0 Exit");
 
             System.out.print("Choose: ");
+
+            if(!input.hasNextInt()){
+                System.out.println("Invalid input. Please enter a number.");
+                input.next();
+                continue;
+            }
+
             int choice = input.nextInt();
 
             if(choice==1){
@@ -67,6 +74,10 @@ public class Main {
             else if(choice==0){
                 System.out.println("System Shutdown.");
                 break;
+            }
+
+            else{
+                System.out.println("Unknown option. Please choose 0-8.");
             }
         }
 
