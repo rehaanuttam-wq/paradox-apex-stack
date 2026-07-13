@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "infinitymegaworld",
+  "version": "${version}",
+  "name": "Infinity Mega World Cinematic Edition",
+  "description": "A cinematic visual overhaul for Minecraft Java Edition: enhanced 32x block textures applied automatically while the mod is installed, plus a companion Iris/OptiFine shader pack for filmic tonemapping, vignette and color grading. Gameplay is never changed.",
+  "authors": [
+    "Rehaan"
+  ],
+  "contact": {
+    "sources": "https://github.com/rehaanuttam-wq/paradox-apex-stack"
+  },
+  "license": "MIT",
+  "icon": "assets/infinitymegaworld/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.infinitymegaworld.InfinityMegaWorld"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21",
+    "java": ">=21"
+  },
+  "suggests": {
+    "iris": "*",
+    "sodium": "*"
+  }
+}

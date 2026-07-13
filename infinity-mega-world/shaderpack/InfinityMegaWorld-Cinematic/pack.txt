@@ -1,0 +1,2 @@
+Infinity Mega World Cinematic v1.0.0
+Filmic tonemapping, warm grade, vignette. Iris & OptiFine compatible.

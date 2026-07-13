@@ -1,0 +1,10 @@
+option.EXPOSURE=Exposure
+option.EXPOSURE.comment=Overall scene brightness before the filmic curve.
+option.SATURATION=Saturation
+option.SATURATION.comment=Color intensity. 1.00 is neutral.
+option.CONTRAST=Contrast
+option.CONTRAST.comment=Punchiness around mid-gray. 1.00 is neutral.
+option.VIGNETTE_STRENGTH=Vignette
+option.VIGNETTE_STRENGTH.comment=Darkens screen corners for a cinematic frame.
+option.FILM_WARMTH=Film Warmth
+option.FILM_WARMTH.comment=Warm golden grade. 0.00 is neutral.
